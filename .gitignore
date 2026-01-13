@@ -1,0 +1,152 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+.virtualenv/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pytest
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+data/sessions.db
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Data directories
+data/
+!data/.gitkeep
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# IDE
+*.sublime-project
+*.sublime-workspace
+
+# Documentation builds
+docs/_build/
+site/
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Kiro specs (development only) - but keep the data-anonymization spec for documentation
+.kiro/
+!.kiro/specs/
+!.kiro/specs/data-anonymization/
+
+# Sensitive data scan reports
+sensitive_data_scan_report.txt
+
+# Legacy files (not for open source)
+知识库/
+提示词.md
+SMPA_PEOJECT_SUMMARY.md
+REFACTORING_LOG.md
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Cache
+.cache/
+*.cache
+
+# Docker
+.dockerignore
+.env
+.env
+.vscode/ # 顺便把 vscode 配置也忽略掉，显得更专业
+__pycache__/
+data/*.db
+.env
+.vscode/ # 顺便把 vscode 配置也忽略掉，显得更专业
+__pycache__/
+data/*.db

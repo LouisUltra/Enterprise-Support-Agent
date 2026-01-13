@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  # Enterprise Support Agent Service
+  support-agent:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: enterprise-support-agent
+    restart: unless-stopped
+    
+    # Environment variables (override with .env file)
+    env_file:
+      - .env
+    
+    # Volumes for persistent data
+    volumes:
+      # Configuration
+      - ./.env:/app/.env:ro
+      
+      # Data persistence
+      - ./data:/app/data
+      
+      # Logs
+      - ./logs:/app/logs
+      
+      # Custom knowledge base (optional)
+      - ./knowledge_base:/app/knowledge_base:ro
+      
+      # Custom prompts (optional)
+      - ./prompts:/app/prompts:ro
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '2.0'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Network
+    networks:
+      - support-agent-network
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "python", "-c", "import enterprise_support_agent; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Database service (if using database features)
+  # Uncomment if you need a database
+  # database:
+  #   image: postgres:15-alpine
+  #   container_name: support-agent-db
+  #   restart: unless-stopped
+  #   environment:
+  #     POSTGRES_DB: enterprise_db
+  #     POSTGRES_USER: dbuser
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+  #   volumes:
+  #     - db-data:/var/lib/postgresql/data
+  #   networks:
+  #     - support-agent-network
+  #   healthcheck:
+  #     test: ["CMD-SHELL", "pg_isready -U dbuser"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+  # Optional: Redis for caching (if needed)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: support-agent-redis
+  #   restart: unless-stopped
+  #   command: redis-server --appendonly yes
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - support-agent-network
+  #   healthcheck:
+  #     test: ["CMD", "redis-cli", "ping"]
+  #     interval: 10s
+  #     timeout: 5s
+  #     retries: 5
+
+networks:
+  support-agent-network:
+    driver: bridge
+
+volumes:
+  # Uncomment if using database
+  # db-data:
+  #   driver: local
+  # redis-data:
+  #   driver: local
+  data:
+    driver: local
+  logs:
+    driver: local
